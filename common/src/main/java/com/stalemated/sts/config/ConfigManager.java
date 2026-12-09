@@ -83,6 +83,9 @@ public final class ConfigManager {
 
         config = loaded;
         sanitize(config);
+
+        // Rewrite the file so it always lists every option, including ones a newer build added.
+        save();
     }
 
     private static void backupBrokenConfig(Path path) {
