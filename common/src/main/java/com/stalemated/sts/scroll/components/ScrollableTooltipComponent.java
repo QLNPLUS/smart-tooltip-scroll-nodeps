@@ -1,6 +1,6 @@
 package com.stalemated.sts.scroll.components;
 
-import com.stalemated.lib.util.math.MathUtils;
+import com.stalemated.sts.lib.util.math.MathUtils;
 import com.stalemated.sts.resize.TooltipDimensionManager;
 import com.stalemated.sts.resize.centering.TitleCenteringProcessor;
 import com.stalemated.sts.scroll.identity.TooltipIdentityContext;

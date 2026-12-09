@@ -11,7 +11,7 @@ import net.minecraft.client.gui.tooltip.TooltipComponent;
 import net.minecraft.client.render.VertexConsumerProvider;
 import net.minecraft.text.OrderedText;
 import org.joml.Matrix4f;
-import com.stalemated.lib.util.math.ScrollMathUtil;
+import com.stalemated.sts.lib.util.math.ScrollMathUtil;
 
 public class ScrollingTitleTooltipComponent extends OrderedTextTooltipComponent implements TooltipComponent, StsManagedTitle {
     private final OrderedText text;

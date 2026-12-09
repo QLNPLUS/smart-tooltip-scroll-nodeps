@@ -1,6 +1,6 @@
 package com.stalemated.sts.mixin.client.compat.spellengine;
 
-import com.stalemated.lib.util.state.SharedTooltipState;
+import com.stalemated.sts.lib.util.state.SharedTooltipState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;

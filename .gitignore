@@ -11,3 +11,9 @@
 /forge/build/
 /forge/build/classes/java/main/
 /.idea/
+
+# Loom dev run directories
+/fabric/run/
+/forge/run/
+/neoforge/run/
+/run/

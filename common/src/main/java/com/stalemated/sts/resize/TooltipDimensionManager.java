@@ -1,6 +1,6 @@
 package com.stalemated.sts.resize;
 
-import com.stalemated.lib.util.math.MathUtils;
+import com.stalemated.sts.lib.util.math.MathUtils;
 import com.stalemated.sts.compat.legendarytooltips.LegendaryTooltipsCompat;
 import com.stalemated.sts.compat.tooltipoverhaul.TooltipOverhaulLayoutFixer;
 import com.stalemated.sts.compat.tooltipoverhaul.TooltipOverhaulStateManager;

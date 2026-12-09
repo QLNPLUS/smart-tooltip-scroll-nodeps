@@ -18,7 +18,9 @@
     "compat.tooltipoverhaul.TooltipScrollStateMixin",
     "compat.tooltipoverhaul.DefaultTextMixin",
     "compat.tooltipoverhaul.DividerLineMixin",
-    "compat.tooltipoverhaul.PositionUtilsMixin"
+    "compat.tooltipoverhaul.PositionUtilsMixin",
+    "accessor.OrderedTextTooltipComponentAccessor",
+    "accessor.KeyBindingAccessor"
   ],
   "injectors": {
     "defaultRequire": 1

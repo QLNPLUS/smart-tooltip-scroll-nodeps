@@ -1,6 +1,6 @@
 package com.stalemated.sts.mixin.client.compat.obscure;
 
-import com.stalemated.lib.util.state.SharedTooltipState;
+import com.stalemated.sts.lib.util.state.SharedTooltipState;
 import com.stalemated.sts.compat.obscure.ObscureTooltipsCompat;
 import com.stalemated.sts.resize.TooltipDimensionManager;
 import com.stalemated.sts.state.TooltipContextManager;

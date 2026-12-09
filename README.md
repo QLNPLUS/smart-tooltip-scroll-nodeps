@@ -30,19 +30,10 @@ If there's any mod that breaks functionality, request it and it will be added
 
 ## Building from Source
 
-STS depends on **S-Lib**, which must be published to your local Maven repository before compiling.
+No prerequisite mods have to be published or installed: the handful of helpers STS used to take
+from S-Lib are vendored into the jar, and YACL was dropped together with the config screen.
 
-#### 1. Clone and Publish S-Lib
-```bash
-git clone https://github.com/Stalemated/s-lib.git
-cd s-lib
-# Publish to maven local
-gradlew.bat publishToMavenLocal # (Windows)
-./gradlew publishToMavenLocal   # (Linux/macOS)
-cd ..
-```
-
-#### 2. Clone STS and Build
+#### Clone STS and Build
 ```bash
 git clone https://github.com/Stalemated/smart_tooltip_scroll.git
 cd smart_tooltip_scroll
@@ -67,8 +58,13 @@ Output jars will be located in `[loader]/build/libs/` or `build/libs/` depending
 
 ## Dependencies
 
-- [S-Lib](https://github.com/Stalemated/s-lib)
-- [YACL](https://www.curseforge.com/minecraft/mc-mods/yacl)
+- None. S-Lib and YACL are **not** required by this fork.
+
 #### Fabric only
 - [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api)
-- [ModMenu](https://www.curseforge.com/minecraft/mc-mods/modmenu)
+
+## Configuration
+
+There is no in-game config screen any more. Edit `config/smart-tooltip-scroll.json` and
+restart the game; the file documents every option in its `_comments` block and is created
+on first launch.

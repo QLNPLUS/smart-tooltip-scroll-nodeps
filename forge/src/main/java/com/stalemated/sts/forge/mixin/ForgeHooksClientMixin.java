@@ -1,7 +1,7 @@
 package com.stalemated.sts.forge.mixin;
 
 import com.mojang.datafixers.util.Either;
-import com.stalemated.lib.util.state.SharedTooltipState;
+import com.stalemated.sts.lib.util.state.SharedTooltipState;
 import com.stalemated.sts.config.ConfigManager;
 import com.stalemated.sts.state.TooltipContextManager;
 import net.minecraft.client.font.TextRenderer;

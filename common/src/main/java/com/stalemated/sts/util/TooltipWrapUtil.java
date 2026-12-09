@@ -1,7 +1,7 @@
 package com.stalemated.sts.util;
 
-import com.stalemated.lib.component.IndentedTextTooltipComponent;
-import com.stalemated.lib.util.style.TooltipStyleUtils;
+import com.stalemated.sts.lib.component.IndentedTextTooltipComponent;
+import com.stalemated.sts.lib.util.style.TooltipStyleUtils;
 import com.stalemated.sts.compat.legendarytooltips.LegendaryTooltipsCompat;
 import com.stalemated.sts.resize.TooltipDimensionManager;
 import com.stalemated.sts.resize.components.StsIndentedTextTooltipComponent;

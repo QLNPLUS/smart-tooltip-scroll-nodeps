@@ -1,6 +1,6 @@
 package com.stalemated.sts.resize.overflow.strategies;
 
-import com.stalemated.lib.util.style.TooltipStyleUtils;
+import com.stalemated.sts.lib.util.style.TooltipStyleUtils;
 import com.stalemated.sts.resize.components.TruncatedTitleTooltipComponent;
 import com.stalemated.sts.resize.overflow.TitleOverflowStrategy;
 import net.minecraft.client.font.TextRenderer;

@@ -1,6 +1,6 @@
 package com.stalemated.sts.mixin.client;
 
-import com.stalemated.lib.util.input.KeyBindingUtil;
+import com.stalemated.sts.lib.util.input.KeyBindingUtil;
 import com.stalemated.sts.config.ConfigManager;
 import com.stalemated.sts.scroll.TooltipScrollManager;
 import net.minecraft.client.Mouse;

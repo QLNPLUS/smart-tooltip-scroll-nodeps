@@ -1,6 +1,6 @@
 package com.stalemated.sts.mixin.client.compat.emi;
 
-import com.stalemated.lib.util.state.SharedTooltipState;
+import com.stalemated.sts.lib.util.state.SharedTooltipState;
 import com.stalemated.sts.config.ConfigManager;
 import dev.emi.emi.runtime.EmiDrawContext;
 import net.minecraft.client.gui.screen.Screen;

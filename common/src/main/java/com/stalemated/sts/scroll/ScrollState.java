@@ -1,6 +1,6 @@
 package com.stalemated.sts.scroll;
 
-import com.stalemated.lib.util.math.MathUtils;
+import com.stalemated.sts.lib.util.math.MathUtils;
 import com.stalemated.sts.config.ConfigManager;
 
 public class ScrollState {

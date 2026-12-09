@@ -3,7 +3,7 @@ package com.stalemated.sts.keybind;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.util.InputUtil;
 import org.lwjgl.glfw.GLFW;
-import com.stalemated.lib.helper.PlatformHelper;
+import com.stalemated.sts.lib.helper.PlatformHelper;
 
 public class StsKeybinds {
     public static final KeyBinding SCROLL_BYPASS_KEY = new KeyBinding(

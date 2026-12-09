@@ -1,6 +1,6 @@
 package com.stalemated.sts.resize.centering;
 
-import com.stalemated.lib.util.style.TooltipStyleUtils;
+import com.stalemated.sts.lib.util.style.TooltipStyleUtils;
 import com.stalemated.sts.compat.legendarytooltips.LegendaryTooltipsCompat;
 import com.stalemated.sts.resize.TooltipDimensionManager;
 import com.stalemated.sts.resize.components.CenteredTextTooltipComponent;

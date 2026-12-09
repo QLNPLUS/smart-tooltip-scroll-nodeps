@@ -37,11 +37,7 @@ configurations {
 dependencies {
     forge "net.minecraftforge:forge:$rootProject.forge_version"
 
-    // S-Lib common code
-    modImplementation("com.stalemated.lib:s-lib-forge:${rootProject.s_lib_version}")
 
-    // YACL
-    modImplementation "dev.isxander:yet-another-config-lib:${rootProject.yacl_version}-forge"
 
     // Legendary Tooltips (compat)
     modCompileOnly "curse.maven:legendary-tooltips-532127:4662781"
@@ -56,14 +52,10 @@ dependencies {
     // CTA (Runtime)
     modLocalRuntime "curse.maven:custom-tooltip-api-1508021:8484269"
 
-    // quilt-parsers is a transitive runtime dependency of YACL Forge (used by GsonConfigSerializer)
-    // Loom does not propagate JarJar (Jar-in-Jar) automatically so we declare it explicitly
-    forgeRuntimeLibrary "org.quiltmc.parsers:gson:0.3.0"
-    forgeRuntimeLibrary "org.quiltmc.parsers:json:0.3.0"
 
     // EMI
-    modCompileOnly "dev.emi:emi-forge:${rootProject.emi_version}"
-    modLocalRuntime "dev.emi:emi-forge:${rootProject.emi_version}"
+    modCompileOnly "maven.modrinth:emi:${rootProject.emi_version}+forge"
+    modLocalRuntime "maven.modrinth:emi:${rootProject.emi_version}+forge"
     // EMI Effect
     modLocalRuntime "curse.maven:emiffect-status-effects-emi-plugin-735528:4901311"
 

@@ -1,7 +1,7 @@
 package com.stalemated.sts.compat.tierify.component;
 
 import com.anthonyhilyard.legendarytooltips.tooltip.ItemModelComponent;
-import com.stalemated.lib.component.IndentedTextTooltipComponent;
+import com.stalemated.sts.lib.component.IndentedTextTooltipComponent;
 import com.stalemated.sts.resize.TooltipDimensionManager;
 import com.stalemated.sts.resize.components.WrappedTitleTooltipComponent;
 import net.minecraft.client.font.TextRenderer;

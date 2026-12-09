@@ -1,6 +1,6 @@
 package com.stalemated.sts.resize.components;
 
-import com.stalemated.lib.component.IndentedTextTooltipComponent;
+import com.stalemated.sts.lib.component.IndentedTextTooltipComponent;
 import com.stalemated.sts.util.StsManagedTitle;
 import net.minecraft.text.OrderedText;
 

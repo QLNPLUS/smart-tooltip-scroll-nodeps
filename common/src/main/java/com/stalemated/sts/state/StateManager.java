@@ -1,6 +1,6 @@
 package com.stalemated.sts.state;
 
-import com.stalemated.lib.helper.PlatformHelper;
+import com.stalemated.sts.lib.helper.PlatformHelper;
 
 public class StateManager {
     public static boolean isTierifyTooltip = false;
