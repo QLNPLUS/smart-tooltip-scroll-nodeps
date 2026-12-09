@@ -1,6 +1,6 @@
 package com.stalemated.sts;
 
-import com.stalemated.lib.helper.PlatformHelper;
+import com.stalemated.sts.lib.helper.PlatformHelper;
 import com.stalemated.sts.compat.emi.EmiCompat;
 import com.stalemated.sts.config.ConfigManager;
 import com.stalemated.sts.resize.TooltipDimensionManager;

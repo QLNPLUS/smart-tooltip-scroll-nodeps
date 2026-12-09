@@ -1,24 +1,21 @@
 package com.stalemated.sts.config;
 
 import com.stalemated.sts.resize.TitleOverflowMode;
-import dev.isxander.yacl3.config.v2.api.SerialEntry;
 
+/**
+ * Config values. The comments that used to live on the fields are written into the
+ * {@code _comments} block of {@code config/smart-tooltip-scroll.json} instead.
+ */
 public class STSConfig {
-    @SerialEntry(comment = "If custom Tooltip dimensions are enabled.")
     public boolean custom_tooltip_dimensions = true;
 
-    @SerialEntry(comment = "How to handle long tooltip titles that exceed the maximum tooltip width. Accepts: TRUNCATE, WRAP, SCROLL")
     public TitleOverflowMode title_overflow_mode = TitleOverflowMode.SCROLL;
 
-    @SerialEntry(comment = "Maximum percentage of the Minecraft window allowed as the tooltip height.")
     public int max_height_percentage = 50;
 
-    @SerialEntry(comment = "Maximum percentage of the Minecraft window allowed as the tooltip width.")
     public int max_width_percentage = 50;
 
-    @SerialEntry(comment = "If scrolling in different containers is disabled while scrolling on a tooltip. You probably don't want to disable this.")
     public boolean lock_container_scrolling = true;
 
-    @SerialEntry(comment = "Smoothness of the tooltip scroll animation. 0.0 is instant, 1.0 is very smooth.")
     public float scroll_smoothness = 0.25f;
 }

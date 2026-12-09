@@ -8,7 +8,8 @@
     "MouseMixin",
     "TextHandlerMixin",
     "compat.iceberg.IcebergTooltipsMixin",
-    "compat.emi.EmiStackMixin"
+    "compat.emi.EmiStackMixin",
+    "accessor.OrderedTextTooltipComponentAccessor"
   ],
   "injectors": {
     "defaultRequire": 1

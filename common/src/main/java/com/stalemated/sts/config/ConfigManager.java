@@ -1,63 +1,123 @@
 package com.stalemated.sts.config;
 
-import com.stalemated.lib.helper.PlatformHelper;
-import dev.isxander.yacl3.config.v2.api.ConfigClassHandler;
-import dev.isxander.yacl3.config.v2.api.serializer.GsonConfigSerializerBuilder;
-import net.minecraft.util.Identifier;
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonObject;
+import com.stalemated.sts.lib.util.math.MathUtils;
+import com.stalemated.sts.lib.helper.PlatformHelper;
+import com.stalemated.sts.resize.TitleOverflowMode;
 
-import java.io.File;
+import java.io.Reader;
+import java.io.Writer;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 import static com.stalemated.sts.SmartTooltipScrollClient.LOGGER;
 
-public class ConfigManager {
+/**
+ * Plain JSON config. This fork replaced the YACL/S-Lib config backends with a file only config so
+ * that the mod has no library prerequisites; edit {@code config/smart-tooltip-scroll.json} and
+ * restart the game.
+ */
+public final class ConfigManager {
 
-    private static final Path CONFIG_PATH = PlatformHelper.INSTANCE.getConfigDir().resolve("smart_tooltip_scroll.json5");
+    private static final String FILE_NAME = "smart-tooltip-scroll.json";
+    private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
+
+    private static final Map<String, String> COMMENTS = new LinkedHashMap<>();
+
+    static {
+        COMMENTS.put("custom_tooltip_dimensions", "If custom Tooltip dimensions are enabled.");
+        COMMENTS.put("title_overflow_mode", "How to handle long tooltip titles that exceed the maximum tooltip width. Accepts: TRUNCATE, WRAP, SCROLL");
+        COMMENTS.put("max_height_percentage", "Maximum percentage of the Minecraft window allowed as the tooltip height. 0 to 100.");
+        COMMENTS.put("max_width_percentage", "Maximum percentage of the Minecraft window allowed as the tooltip width. 0 to 100.");
+        COMMENTS.put("lock_container_scrolling", "If scrolling in different containers is disabled while scrolling on a tooltip. You probably don't want to disable this.");
+        COMMENTS.put("scroll_smoothness", "Smoothness of the tooltip scroll animation. 0.0 is instant, 1.0 is very smooth.");
+    }
+
+    private static STSConfig config = new STSConfig();
+
     public static boolean configLoadFailed = false;
 
-    public static final ConfigClassHandler<STSConfig> HANDLER = ConfigClassHandler.createBuilder(STSConfig.class)
-            .id(Identifier.of("sts", "config"))
-            .serializer(config -> GsonConfigSerializerBuilder.create(config)
-                    .setPath(CONFIG_PATH)
-                    .setJson5(true)
-                    .build())
-            .build();
+    private ConfigManager() {}
 
     public static void register() {
-        File configFile = CONFIG_PATH.toFile();
-        boolean isNewOrEmpty = !configFile.exists() || configFile.length() == 0;
-
-        if (configFile.exists() && configFile.length() == 0) {
-            try {
-                boolean ignored = configFile.delete();
-            } catch (Exception e) {
-                LOGGER.warn("Failed to delete empty config file: ", e);
-            }
-        }
-
-        boolean loaded = HANDLER.load();
-
-        if (!loaded && !isNewOrEmpty) {
-            configLoadFailed = true;
-            File configBackup = CONFIG_PATH.getParent().resolve("smart_tooltip_scroll_backup.json5").toFile();
-            try {
-                Files.copy(configFile.toPath(), configBackup.toPath(), StandardCopyOption.REPLACE_EXISTING);
-                LOGGER.error("A backup of your broken config was saved to: {}", configBackup.getName());
-            } catch (Exception e) {
-                LOGGER.error("Failed to create backup of the broken config!", e);
-            }
-        }
-
-        if (isNewOrEmpty) save();
+        load();
     }
 
     public static STSConfig getConfig() {
-        return HANDLER.instance();
+        return config;
+    }
+
+    private static Path configPath() {
+        return PlatformHelper.INSTANCE.getConfigDir().resolve(FILE_NAME);
+    }
+
+    private static void load() {
+        Path path = configPath();
+
+        if (!Files.exists(path)) {
+            save();
+            return;
+        }
+
+        STSConfig loaded = null;
+        try (Reader reader = Files.newBufferedReader(path, StandardCharsets.UTF_8)) {
+            loaded = GSON.fromJson(reader, STSConfig.class);
+        } catch (Exception e) {
+            configLoadFailed = true;
+            LOGGER.error("Failed to read {}, using defaults.", FILE_NAME, e);
+            backupBrokenConfig(path);
+        }
+
+        if (loaded == null) {
+            if (!configLoadFailed) save();
+            return;
+        }
+
+        config = loaded;
+        sanitize(config);
+    }
+
+    private static void backupBrokenConfig(Path path) {
+        Path backup = path.resolveSibling("smart-tooltip-scroll.broken.json");
+        try {
+            Files.copy(path, backup, StandardCopyOption.REPLACE_EXISTING);
+            LOGGER.error("A copy of the unreadable config was saved to {}.", backup.getFileName());
+        } catch (Exception e) {
+            LOGGER.error("Failed to back up the unreadable config.", e);
+        }
+    }
+
+    /** Keeps values that were edited by hand inside the ranges the old config screen enforced. */
+    private static void sanitize(STSConfig cfg) {
+        cfg.max_height_percentage = MathUtils.clamp(cfg.max_height_percentage, 0, 100);
+        cfg.max_width_percentage = MathUtils.clamp(cfg.max_width_percentage, 0, 100);
+        cfg.scroll_smoothness = MathUtils.clamp(cfg.scroll_smoothness, 0.0f, 1.0f);
+        if (cfg.title_overflow_mode == null) cfg.title_overflow_mode = TitleOverflowMode.SCROLL;
     }
 
     public static void save() {
-        HANDLER.save();
+        Path path = configPath();
+        sanitize(config);
+
+        JsonObject root = new JsonObject();
+        JsonObject comments = new JsonObject();
+        COMMENTS.forEach(comments::addProperty);
+        root.add("_comments", comments);
+        GSON.toJsonTree(config).getAsJsonObject().entrySet().forEach(entry -> root.add(entry.getKey(), entry.getValue()));
+
+        try {
+            Files.createDirectories(path.getParent());
+            try (Writer writer = Files.newBufferedWriter(path, StandardCharsets.UTF_8)) {
+                GSON.toJson(root, writer);
+            }
+        } catch (Exception e) {
+            LOGGER.error("Failed to write {}.", FILE_NAME, e);
+        }
     }
 }

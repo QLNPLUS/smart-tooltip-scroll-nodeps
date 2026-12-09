@@ -1,6 +1,6 @@
 package com.stalemated.sts.mixin.client.compat;
 
-import com.stalemated.lib.helper.PlatformHelper;
+import com.stalemated.sts.lib.helper.PlatformHelper;
 import org.objectweb.asm.tree.ClassNode;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 import org.spongepowered.asm.mixin.extensibility.IMixinInfo;

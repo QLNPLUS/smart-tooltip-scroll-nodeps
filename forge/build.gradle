@@ -50,10 +50,6 @@ dependencies {
     // Iceberg (compat)
     modCompileOnly "curse.maven:iceberg-520110:5838149"
 
-    // quilt-parsers is a transitive runtime dependency of YACL Forge (used by GsonConfigSerializer)
-    // Loom does not propagate JarJar (Jar-in-Jar) automatically so we declare it explicitly
-    forgeRuntimeLibrary "org.quiltmc.parsers:gson:0.3.0"
-    forgeRuntimeLibrary "org.quiltmc.parsers:json:0.3.0"
 
     // EMI
     modCompileOnly "dev.emi:emi-forge:${rootProject.emi_version}"

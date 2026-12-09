@@ -1,8 +1,8 @@
 package com.stalemated.sts.resize;
 
-import com.stalemated.lib.util.math.MathUtils;
-import com.stalemated.lib.helper.PlatformHelper;
-import com.stalemated.lib.util.style.TooltipStyleUtils;
+import com.stalemated.sts.lib.util.math.MathUtils;
+import com.stalemated.sts.lib.helper.PlatformHelper;
+import com.stalemated.sts.lib.util.style.TooltipStyleUtils;
 import com.stalemated.sts.compat.legendarytooltips.LegendaryTooltipsCompat;
 import com.stalemated.sts.config.ConfigManager;
 import com.stalemated.sts.resize.overflow.TitleOverflowStrategyFactory;
