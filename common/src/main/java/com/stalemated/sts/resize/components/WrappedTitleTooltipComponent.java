@@ -21,6 +21,13 @@ public class WrappedTitleTooltipComponent implements TooltipComponent, StsManage
         return this.wrappedLines;
     }
 
+    public int getFirstLineHeight() {
+        if (!this.wrappedLines.isEmpty()) {
+            return this.wrappedLines.get(0).getHeight();
+        }
+        return 10;
+    }
+
     @Override
     public int getWidth(TextRenderer textRenderer) {
         int maxWidth = 0;

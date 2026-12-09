@@ -1,6 +1,7 @@
 package com.stalemated.sts.mixin.client;
 
 import com.stalemated.sts.lib.util.state.SharedTooltipState;
+import com.stalemated.sts.compat.obscure.ObscureTooltipsCompat;
 import com.stalemated.sts.config.ConfigManager;
 import com.stalemated.sts.resize.TooltipDimensionManager;
 import com.stalemated.sts.resize.enforce.TooltipEnforcerRegistry;
@@ -39,6 +40,9 @@ public abstract class DrawContextMixin {
         boolean isValidTooltip = isItem || isForced || isEnforced;
 
         if (ConfigManager.getConfig().custom_tooltip_dimensions && isValidTooltip) {
+            if (ObscureTooltipsCompat.isCompatActive() && ObscureTooltipsCompat.isObscureHandling(components)) {
+                return components;
+            }
             return TooltipDimensionManager.enforceHeightLimit(components);
         }
         return components;

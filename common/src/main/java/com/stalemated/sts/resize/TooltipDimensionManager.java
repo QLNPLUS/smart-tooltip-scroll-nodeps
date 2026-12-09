@@ -7,8 +7,11 @@ import com.stalemated.sts.compat.legendarytooltips.LegendaryTooltipsCompat;
 import com.stalemated.sts.config.ConfigManager;
 import com.stalemated.sts.resize.centering.TitleCenteringProcessor;
 import com.stalemated.sts.resize.overflow.TitleOverflowStrategyFactory;
+import com.stalemated.sts.scroll.identity.TooltipIdentityContext;
 import com.stalemated.sts.scroll.TooltipScrollManager;
 import com.stalemated.sts.scroll.components.ScrollableTooltipComponent;
+import com.stalemated.sts.compat.tooltipoverhaul.TooltipOverhaulLayoutFixer;
+import com.stalemated.sts.compat.tooltipoverhaul.TooltipOverhaulStateManager;
 import com.stalemated.sts.util.TooltipWrapUtil;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.font.TextRenderer;
@@ -27,7 +30,7 @@ public class TooltipDimensionManager {
     public static TextRenderer currentTextRenderer = null;
     public static ItemStack currentStack = null;
     public static List<TooltipComponent> currentComponents = null;
-    private static final int MIN_TOOLTIP_HEIGHT = 32;
+    public static final int MIN_TOOLTIP_HEIGHT = 32;
     public static final int MIN_TOOLTIP_WIDTH = 64;
     public static final int TOOLTIP_PADDING_X = 8;
     private static final int TOOLTIP_PADDING_Y = 4;
@@ -41,6 +44,7 @@ public class TooltipDimensionManager {
     public static List<TooltipComponent> bodyComponentList = new ArrayList<>();
     public static Function<List<TooltipComponent>, Integer> pinnedHeightPredictor = null;
 
+    public static final boolean IS_TO_LOADED = PlatformHelper.INSTANCE.isModLoaded("tooltipoverhaul");
     public static final boolean IS_LT_LOADED = PlatformHelper.INSTANCE.isModLoaded("legendarytooltips");
 
     private static final DimensionCache widthCache = new DimensionCache(TOOLTIP_PADDING_X, MIN_TOOLTIP_WIDTH);
@@ -244,4 +248,60 @@ public class TooltipDimensionManager {
     public static int getCompatRightPadding() {
         return IS_LT_LOADED ? 4 : 0;
     }
+public static int calculateComponentListHeight(List<TooltipComponent> components) {
+    return calculateTotalHeight(components);
+}
+
+public static int calculateTooltipWidth(List<TooltipComponent> components, TextRenderer textRenderer) {
+    if (components.isEmpty() || textRenderer == null) return 0;
+
+    int maxWidth = 0;
+    for (TooltipComponent comp : components) {
+        maxWidth = Math.max(maxWidth, comp.getWidth(textRenderer));
+    }
+    return maxWidth;
+}
+
+public static List<TooltipComponent> buildScrollableLayout(List<TooltipComponent> pinnedComponents, List<TooltipComponent> scrollableContentRaw, int bodyMaxAllowedWidth, int maxAllowedHeight, int pinnedHeight, TextRenderer textRenderer) {
+    if (scrollableContentRaw.isEmpty()) {
+        TooltipScrollManager.onTooltipRendered(0, new TooltipIdentityContext(getCurrentStack(), scrollableContentRaw, textRenderer));
+        return new ArrayList<>(pinnedComponents);
+    }
+
+    List<TooltipComponent> scrollableContent = TooltipWrapUtil.wrapComponents(scrollableContentRaw, bodyMaxAllowedWidth, textRenderer, false);
+
+    int bodyHeight = calculateComponentListHeight(scrollableContent);
+    int totalHeight = pinnedHeight + bodyHeight;
+
+    if (totalHeight > maxAllowedHeight) {
+        int scrollbarDiscountWidth = bodyMaxAllowedWidth - ScrollableTooltipComponent.SCROLLBAR_WIDTH;
+        scrollableContent = TooltipWrapUtil.wrapComponents(scrollableContentRaw, scrollbarDiscountWidth, textRenderer, false);
+
+        int availableHeight = Math.max(maxAllowedHeight - pinnedHeight, MIN_TOOLTIP_HEIGHT);
+
+        ScrollableTooltipComponent scrollableComponent = new ScrollableTooltipComponent(scrollableContent, pinnedComponents, availableHeight, bodyMaxAllowedWidth, textRenderer);
+
+        List<TooltipComponent> result = new ArrayList<>(pinnedComponents);
+        result.add(scrollableComponent);
+        return result;
+    }
+
+    TooltipScrollManager.onTooltipRendered(0, new TooltipIdentityContext(getCurrentStack(), scrollableContent, textRenderer));
+    List<TooltipComponent> result = new ArrayList<>(pinnedComponents);
+    result.addAll(scrollableContent);
+    return result;
+}
+
+public static void setState(DrawContext context, TextRenderer textRenderer) {
+    setState(context, textRenderer, currentComponents);
+}
+
+public static int getExtraWidth(TextRenderer textRenderer) {
+    if (IS_TO_LOADED) return TooltipOverhaulLayoutFixer.getExtraWidth(textRenderer);
+    return 0;
+}
+
+public static boolean handlesModelOffsetNatively() {
+    return IS_TO_LOADED && TooltipOverhaulStateManager.isHandlingTOTooltip();
+}
 }

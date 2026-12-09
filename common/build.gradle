@@ -26,4 +26,8 @@ dependencies {
 
     // EMI
     modCompileOnly "maven.modrinth:emi:${rootProject.emi_version}+fabric"
+
+
+    // Tooltip Overhaul (compat, 1.21.1 release)
+    modCompileOnly "maven.modrinth:tooltip-overhaul:nRLwcZhj"
 }

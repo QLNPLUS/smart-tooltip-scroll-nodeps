@@ -26,6 +26,12 @@ public class SmartTooltipScrollMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.contains("compat.emi")) {
             return PlatformHelper.INSTANCE.isModLoadedAtLaunch("emi");
         }
+        if (mixinClassName.contains("compat.obscure")) {
+            return PlatformHelper.INSTANCE.isModLoadedAtLaunch("obscure_tooltips");
+        }
+        if (mixinClassName.contains("compat.tooltipoverhaul")) {
+            return PlatformHelper.INSTANCE.isModLoadedAtLaunch("tooltipoverhaul");
+        }
         return true;
     }
 
