@@ -5,6 +5,7 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.JsonObject;
 import com.stalemated.sts.lib.util.math.MathUtils;
 import com.stalemated.sts.lib.helper.PlatformHelper;
+import com.stalemated.sts.scroll.easing.ScrollEasingStyle;
 import com.stalemated.sts.resize.TitleOverflowMode;
 
 import java.io.Reader;
@@ -35,7 +36,14 @@ public final class ConfigManager {
         COMMENTS.put("title_overflow_mode", "How to handle long tooltip titles that exceed the maximum tooltip width. Accepts: TRUNCATE, WRAP, SCROLL");
         COMMENTS.put("max_height_percentage", "Maximum percentage of the Minecraft window allowed as the tooltip height. 0 to 100.");
         COMMENTS.put("max_width_percentage", "Maximum percentage of the Minecraft window allowed as the tooltip width. 0 to 100.");
+        COMMENTS.put("scroll_easing_style", "The style of the scroll animation. Accepts: CLASSIC, SMOOTH, SNAPPY");
         COMMENTS.put("lock_container_scrolling", "If scrolling in different containers is disabled while scrolling on a tooltip. You probably don't want to disable this.");
+        COMMENTS.put("lines_per_scroll", "Number of lines scrolled per mouse wheel scroll. 0.5 to 5.0.");
+        COMMENTS.put("title_centering", "If the item's title gets automatically centered in the tooltip.");
+        COMMENTS.put("title_scroll_speed", "The tooltip title's scroll speed when Title Overflow mode is set to 'SCROLL', higher is faster. 1.0 to 100.0.");
+        COMMENTS.put("title_scroll_pause_time_ms", "The elapsed time in ms while the scrolling motion is paused when Title Overflow mode is set to 'SCROLL'. 0 to 5000.");
+        COMMENTS.put("obscure_compat", "If compatibility with Obscure Tooltips is enabled.");
+        COMMENTS.put("tooltip_overhaul_compat", "If compatibility with Tooltip Overhaul is enabled.");
         COMMENTS.put("scroll_smoothness", "Smoothness of the tooltip scroll animation. 0.0 is instant, 1.0 is very smooth.");
     }
 
@@ -81,6 +89,9 @@ public final class ConfigManager {
 
         config = loaded;
         sanitize(config);
+
+        // Rewrite the file so it always lists every option, including ones a newer build added.
+        save();
     }
 
     private static void backupBrokenConfig(Path path) {
@@ -98,6 +109,10 @@ public final class ConfigManager {
         cfg.max_height_percentage = MathUtils.clamp(cfg.max_height_percentage, 0, 100);
         cfg.max_width_percentage = MathUtils.clamp(cfg.max_width_percentage, 0, 100);
         cfg.scroll_smoothness = MathUtils.clamp(cfg.scroll_smoothness, 0.0f, 1.0f);
+        cfg.lines_per_scroll = MathUtils.clamp(cfg.lines_per_scroll, 0.5f, 5.0f);
+        cfg.title_scroll_speed = MathUtils.clamp(cfg.title_scroll_speed, 1.0, 100.0);
+        cfg.title_scroll_pause_time_ms = MathUtils.clamp(cfg.title_scroll_pause_time_ms, 0, 5000);
+        if (cfg.scroll_easing_style == null) cfg.scroll_easing_style = ScrollEasingStyle.SMOOTH;
         if (cfg.title_overflow_mode == null) cfg.title_overflow_mode = TitleOverflowMode.SCROLL;
     }
 

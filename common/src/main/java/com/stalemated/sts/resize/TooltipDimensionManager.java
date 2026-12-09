@@ -5,6 +5,7 @@ import com.stalemated.sts.lib.helper.PlatformHelper;
 import com.stalemated.sts.lib.util.style.TooltipStyleUtils;
 import com.stalemated.sts.compat.legendarytooltips.LegendaryTooltipsCompat;
 import com.stalemated.sts.config.ConfigManager;
+import com.stalemated.sts.resize.centering.TitleCenteringProcessor;
 import com.stalemated.sts.resize.overflow.TitleOverflowStrategyFactory;
 import com.stalemated.sts.scroll.TooltipScrollManager;
 import com.stalemated.sts.scroll.components.ScrollableTooltipComponent;
@@ -119,6 +120,11 @@ public class TooltipDimensionManager {
 
         if (currentTextRenderer != null) {
             pinned = TitleOverflowStrategyFactory.getStrategy().processComponentPhase(pinned, currentTextRenderer, titleMaxWidth);
+
+            if (ConfigManager.getConfig().title_centering) {
+                pinned = TitleCenteringProcessor.applyCentering(pinned, currentTextRenderer, scaledTooltipWidth, componentWidth);
+            }
+
             processedTitleComponentList = new ArrayList<>(pinned);
             // Two-pass approach: not discounting the scrollbar's width
             scrollableContent = TooltipWrapUtil.wrapComponents(scrollableContentRaw, scaledTooltipWidth, currentTextRenderer, false);

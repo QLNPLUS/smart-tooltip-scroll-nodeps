@@ -2,7 +2,9 @@ package com.stalemated.sts.scroll.components;
 
 import com.stalemated.sts.lib.util.math.MathUtils;
 import com.stalemated.sts.resize.TooltipDimensionManager;
+import com.stalemated.sts.resize.centering.TitleCenteringProcessor;
 import com.stalemated.sts.scroll.TooltipScrollManager;
+import com.stalemated.sts.scroll.identity.TooltipIdentityContext;
 import net.minecraft.client.font.TextRenderer;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.tooltip.TooltipComponent;
@@ -32,14 +34,8 @@ public class ScrollableTooltipComponent implements TooltipComponent {
             height += component.getHeight();
         }
         
-        int maxPinnedWidth = 0;
-        if (pinned != null) {
-            for (TooltipComponent pin : pinned) {
-                int pinWidth = pin.getWidth(textRenderer);
-                if (pinWidth > maxPinnedWidth) maxPinnedWidth = pinWidth;
-            }
-        }
         int offset = TooltipDimensionManager.getModelOffset();
+        int maxPinnedWidth = TitleCenteringProcessor.getCleanPinnedWidth(pinned, textRenderer, offset);
         int compatRightPadding = TooltipDimensionManager.getCompatRightPadding();
 
         this.maxWidth = MathUtils.clamp(
@@ -53,7 +49,9 @@ public class ScrollableTooltipComponent implements TooltipComponent {
 
         this.totalHeight = height;
         this.scrollbarHeight = this.maxHeight - 4;
-        TooltipScrollManager.updateMaxScroll(this.totalHeight - this.scrollbarHeight);
+        TooltipScrollManager.onTooltipRendered(
+                this.totalHeight - this.scrollbarHeight,
+                new TooltipIdentityContext(TooltipDimensionManager.getCurrentStack(), this.components, textRenderer));
     }
 
     @Override

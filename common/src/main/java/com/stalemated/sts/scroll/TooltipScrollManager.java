@@ -1,71 +1,66 @@
 package com.stalemated.sts.scroll;
 
-import com.stalemated.sts.config.ConfigManager;
+import com.stalemated.sts.scroll.identity.TooltipIdentityContext;
+import com.stalemated.sts.scroll.identity.TooltipIdentityTracker;
+import com.stalemated.sts.scroll.resetter.ExternalScrollStateResetter;
 
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Owns the tooltip scroll state. Ported from the 1.20.1 branch so that scrolling is reset when the
+ * hovered tooltip changes instead of only when the mouse leaves it for a while.
+ */
 public class TooltipScrollManager {
-    private static int targetScroll = 0;
-    private static int startScroll = 0;
-    private static long scrollStartTime = 0;
+    public static final TooltipScrollManager INSTANCE = new TooltipScrollManager();
 
-    private static int maxScroll = 0;
-    private static long lastRenderTime = 0;
-    private static final int maxUnhoveredRenderTimeMs = 250;
-    private static final int smoothnessTimeMs = 1000;
+    private final ScrollState scrollState = new ScrollState();
+    private final TooltipIdentityTracker identityTracker = new TooltipIdentityTracker();
+    private final List<ExternalScrollStateResetter> externalResetters = new ArrayList<>();
 
+    private TooltipScrollManager() {}
+
+    public static void registerResetter(ExternalScrollStateResetter resetter) {
+        INSTANCE.externalResetters.add(resetter);
+    }
+
+    /** Called once per rendered tooltip: resets on tooltip change, then updates the scroll range. */
+    public static void onTooltipRendered(int newMaxScroll, TooltipIdentityContext context) {
+        INSTANCE.handleRendered(newMaxScroll, context);
+    }
+
+    /** Keeps the previous branch behaviour for callers that only know the new scroll range. */
     public static void updateMaxScroll(int newMaxScroll) {
-        long currentTime = System.currentTimeMillis();
-
-        if (currentTime - lastRenderTime > maxUnhoveredRenderTimeMs) {
-            targetScroll = 0;
-            startScroll = 0;
-            scrollStartTime = currentTime;
-        }
-        lastRenderTime = currentTime;
-
-        maxScroll = Math.max(0, newMaxScroll);
-        
-        int oldTarget = targetScroll;
-        targetScroll = Math.clamp(targetScroll, 0, maxScroll);
-        if (targetScroll != oldTarget) {
-            startScroll = getScrollOffset();
-            scrollStartTime = currentTime;
-        }
+        INSTANCE.scrollState.updateMaxScroll(newMaxScroll, System.currentTimeMillis());
     }
 
     public static boolean scroll(double amount) {
-        if (maxScroll <= 0) return false;
-
-        int pixelsPerScroll = 15;
-        if (System.currentTimeMillis() - lastRenderTime < maxUnhoveredRenderTimeMs) {
-            startScroll = getScrollOffset();
-            scrollStartTime = System.currentTimeMillis();
-            
-            targetScroll -= (int) (amount * pixelsPerScroll);
-            targetScroll = Math.clamp(targetScroll, 0, maxScroll);
-            return true;
-        }
-        return false;
+        return INSTANCE.scrollState.scroll(amount, System.currentTimeMillis());
     }
 
     public static int getScrollOffset() {
-        if (targetScroll == startScroll) return targetScroll;
-        
-        float smoothness = ConfigManager.getConfig().scroll_smoothness;
-        if (smoothness <= 0.0f) return targetScroll;
+        return INSTANCE.scrollState.getScrollOffset(System.currentTimeMillis());
+    }
 
-        int durationMs = (int) (smoothness * smoothnessTimeMs);
-        if (durationMs <= 0) return targetScroll;
-        
-        long elapsed = System.currentTimeMillis() - scrollStartTime;
-        if (elapsed >= durationMs) {
-            startScroll = targetScroll;
-            return targetScroll;
+    private void handleRendered(int newMaxScroll, TooltipIdentityContext context) {
+        long currentTime = System.currentTimeMillis();
+
+        boolean isDifferentTooltip = context != null && this.identityTracker.hasTooltipChanged(context);
+
+        if (isDifferentTooltip || this.scrollState.isUnhovered(currentTime)) {
+            this.scrollState.reset(currentTime);
         }
-        
-        // Ease-out cubic
-        double t = (double) elapsed / durationMs;
-        double easeOutCubic = 1.0 - Math.pow(1.0 - t, 3.0);
-        
-        return (int) (startScroll + (targetScroll - startScroll) * easeOutCubic);
+
+        if (context != null) {
+            this.identityTracker.updateIdentity(context);
+        }
+
+        this.scrollState.markRendered(currentTime);
+
+        for (ExternalScrollStateResetter resetter : this.externalResetters) {
+            resetter.resetState();
+        }
+
+        this.scrollState.updateMaxScroll(newMaxScroll, currentTime);
     }
 }

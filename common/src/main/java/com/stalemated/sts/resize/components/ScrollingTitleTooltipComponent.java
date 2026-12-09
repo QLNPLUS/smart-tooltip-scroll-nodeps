@@ -1,5 +1,6 @@
 package com.stalemated.sts.resize.components;
 
+import com.stalemated.sts.config.ConfigManager;
 import com.stalemated.sts.resize.TooltipDimensionManager;
 import com.stalemated.sts.util.StsManagedTitle;
 import net.minecraft.client.font.TextRenderer;
@@ -14,8 +15,6 @@ import com.stalemated.sts.lib.util.math.ScrollMathUtil;
 public class ScrollingTitleTooltipComponent extends OrderedTextTooltipComponent implements TooltipComponent, StsManagedTitle {
     private final OrderedText text;
     private final int maxTitleWidth;
-    private static final double SCROLL_SPEED = 25.0;
-    private static final long PAUSE_MS = 2000L;
 
     public ScrollingTitleTooltipComponent(OrderedText text, int maxTitleWidth) {
         super(text);
@@ -47,7 +46,7 @@ public class ScrollingTitleTooltipComponent extends OrderedTextTooltipComponent 
         int overflowWidth = textWidth - this.maxTitleWidth;
         int identity = getStringFromOrderedText(this.text).hashCode();
         long elapsedTime = ScrollMathUtil.getTooltipElapsedTime(identity);
-        int scrollOffset = ScrollMathUtil.calculateScrollOffset(overflowWidth, SCROLL_SPEED, PAUSE_MS, elapsedTime);
+        int scrollOffset = ScrollMathUtil.calculateScrollOffset(overflowWidth, ConfigManager.getConfig().title_scroll_speed, ConfigManager.getConfig().title_scroll_pause_time_ms, elapsedTime);
         int startX = x + offset;
         int endX = x + this.maxTitleWidth + offset;
 
