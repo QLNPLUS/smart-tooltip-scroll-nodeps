@@ -6,6 +6,7 @@ import com.anthonyhilyard.iceberg.component.TitleBreakComponent;
 import com.stalemated.sts.resize.TooltipDimensionManager;
 import net.minecraft.client.gui.tooltip.TooltipComponent;
 import net.minecraft.item.ItemStack;
+import net.minecraft.text.OrderedText;
 
 import java.util.List;
 
@@ -47,5 +48,18 @@ public class LegendaryTooltipsCompat {
 
     public static int getExtraTitlePadding() {
         return 9;
+    }
+
+    public static int getItemModelComponentWidth() {
+        return getItemModelComponentWidth(TooltipDimensionManager.getCurrentStack());
+    }
+
+    /** Bottom padding for the last wrapped title line, so multi-line titles keep Legendary's frame. */
+    public static int getPadding(List<OrderedText> wrapped, int i, int padding) {
+        if (wrapped.size() > 1 && i == wrapped.size() - 1) {
+            boolean hasModel = getItemModelComponentWidth() > 0;
+            if (!hasModel) padding = 1;
+        }
+        return padding;
     }
 }

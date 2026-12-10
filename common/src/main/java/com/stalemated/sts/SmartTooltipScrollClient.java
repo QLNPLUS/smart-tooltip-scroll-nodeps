@@ -2,9 +2,10 @@ package com.stalemated.sts;
 
 import com.stalemated.sts.lib.helper.PlatformHelper;
 import com.stalemated.sts.compat.emi.EmiCompat;
-import com.stalemated.sts.scroll.resetter.ScrollResetterManager;
 import com.stalemated.sts.config.ConfigManager;
+import com.stalemated.sts.keybind.StsKeybinds;
 import com.stalemated.sts.resize.TooltipDimensionManager;
+import com.stalemated.sts.scroll.resetter.ScrollResetterManager;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.item.ItemStack;
@@ -17,9 +18,10 @@ public final class SmartTooltipScrollClient {
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
     public static void init() {
-        ScrollResetterManager.register();
         ConfigManager.register();
-        
+        ScrollResetterManager.register();
+        StsKeybinds.register();
+
         if (PlatformHelper.INSTANCE.isModLoaded("emi")) {
             EmiCompat.init();
         }

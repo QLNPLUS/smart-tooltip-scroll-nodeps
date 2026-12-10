@@ -2,7 +2,9 @@ package com.stalemated.sts.util;
 
 import com.stalemated.sts.lib.component.IndentedTextTooltipComponent;
 import com.stalemated.sts.lib.util.style.TooltipStyleUtils;
+import com.stalemated.sts.compat.legendarytooltips.LegendaryTooltipsCompat;
 import com.stalemated.sts.resize.TooltipDimensionManager;
+import com.stalemated.sts.resize.components.StsIndentedTextTooltipComponent;
 import com.stalemated.sts.resize.components.WrappedTitleTooltipComponent;
 import net.minecraft.client.font.TextRenderer;
 import net.minecraft.client.gui.tooltip.TooltipComponent;
@@ -58,7 +60,7 @@ public class TooltipWrapUtil {
                         continue;
                     }
                 }
-                titleLines.add(new IndentedTextTooltipComponent(w, currentOffset));
+                titleLines.add(createTitleLine(w, currentOffset, getPadding(wrapped, i)));
             } else {
                 wrappedComponents.add(TooltipComponent.of(w));
             }
@@ -82,8 +84,20 @@ public class TooltipWrapUtil {
         return true;
     }
 
-    public static List<TooltipComponent> mergeComponents(List<TooltipComponent> components) {
-        if (components.size() <= 1) return components;
+    private static TooltipComponent createTitleLine(OrderedText text, int xOffset, int padding) {
+        if (padding > 0) return new StsIndentedTextTooltipComponent(text, xOffset, padding);
+        return new IndentedTextTooltipComponent(text, xOffset);
+    }
+
+    public static int getPadding(List<OrderedText> wrapped, int i) {
+        int padding = 0;
+        if (IS_LT_LOADED) {
+            padding = LegendaryTooltipsCompat.getPadding(wrapped, i, padding);
+        }
+        return padding;
+    }
+
+    public static List<TooltipComponent> mergeComponents(List<TooltipComponent> components) {        if (components.size() <= 1) return components;
 
         MutableText merged = Text.empty();
         for (TooltipComponent comp : components) {

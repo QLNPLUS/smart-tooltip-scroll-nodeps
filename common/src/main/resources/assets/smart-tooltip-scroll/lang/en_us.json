@@ -1,4 +1,6 @@
 {
+  "category.smart_tooltip_scroll.keys": "Smart Tooltip Scroll",
+  "key.smart_tooltip_scroll.bypass_scroll": "Bypass Tooltip Scrolling",
   "sts.tooltip_dimensions_screen.title": "Scroll & Custom Tooltip Dimensions",
   "sts.tooltip_dimensions_screen.max_width_percentage": "Maximum width percentage",
   "sts.tooltip_dimensions_screen.max_width_percentage.description": "Maximum percentage of the Minecraft window allowed as the §6Tooltip Width§r.",
@@ -12,7 +14,6 @@
   "sts.tooltip_dimensions_screen.title_overflow_mode.wrap": "Wrap",
   "sts.tooltip_dimensions_screen.title_overflow_mode.truncate": "Truncate",
   "sts.tooltip_dimensions_screen.title_overflow_mode.scroll": "Horizontal Scroll",
-
   "sts.tooltip_dimensions_screen.category.scrolling": "Scrolling Config",
   "sts.tooltip_dimensions_screen.lock_container_scrolling": "Lock container scrolling",
   "sts.tooltip_dimensions_screen.lock_container_scrolling.description": "If scrolling in different containers simultaneously is locked or disabled. This prevents scrolling a tooltip while in the creative menu for example. If disabled, both scroll at the same time.",

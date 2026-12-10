@@ -1,4 +1,6 @@
 {
+  "category.smart_tooltip_scroll.keys": "Smart Tooltip Scroll",
+  "key.smart_tooltip_scroll.bypass_scroll": "Ignorar desplazamiento de tooltip",
   "sts.tooltip_dimensions_screen.title": "Scroll y Dimensiones de Tooltip Personalizadas",
   "sts.tooltip_dimensions_screen.max_width_percentage": "Porcentaje de ancho máximo",
   "sts.tooltip_dimensions_screen.max_width_percentage.description": "Porcentaje máximo de la ventana de Minecraft permitido como el §6ancho del Tooltip§r.",
@@ -12,7 +14,6 @@
   "sts.tooltip_dimensions_screen.title_overflow_mode.wrap": "Ajuste de línea",
   "sts.tooltip_dimensions_screen.title_overflow_mode.truncate": "Truncar",
   "sts.tooltip_dimensions_screen.title_overflow_mode.scroll": "Desplazamiento horizontal",
-
   "sts.tooltip_dimensions_screen.category.scrolling": "Configuración de scroll",
   "sts.tooltip_dimensions_screen.lock_container_scrolling": "Habilitar scroll en contenedores",
   "sts.tooltip_dimensions_screen.lock_container_scrolling.description": "Si está activado, desactiva hacer scroll en diferentes contenedores simultáneamente. Esto previene, por ejemplo, hacer scroll sobre un tooltip mientras estás en el menú del modo creativo. Si está desactivado, ambos hacen scroll al mismo tiempo",
