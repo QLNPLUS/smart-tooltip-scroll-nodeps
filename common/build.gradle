@@ -28,6 +28,10 @@ dependencies {
     modCompileOnly "maven.modrinth:emi:${rootProject.emi_version}+fabric"
 
 
+    // Obscure Tooltips (compat, 1.21.1 releases)
+    modCompileOnly "maven.modrinth:obscure-tooltips:o7tdcAy7"
+    modCompileOnly "maven.modrinth:fragmentum:Ua27Rp88"
+
     // Tooltip Overhaul (compat, 1.21.1 release)
     modCompileOnly "maven.modrinth:tooltip-overhaul:nRLwcZhj"
 }

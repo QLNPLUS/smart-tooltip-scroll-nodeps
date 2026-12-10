@@ -8,6 +8,8 @@
     "MouseMixin",
     "TextHandlerMixin",
     "accessor.OrderedTextTooltipComponentAccessor",
+    "accessor.HeaderComponentAccessor",
+    "compat.obscure.ObscureTooltipRendererMixin",
     "compat.iceberg.IcebergTooltipsMixin",
     "compat.emi.EmiStackMixin",
     "compat.tooltipoverhaul.TooltipContextAccessor",
